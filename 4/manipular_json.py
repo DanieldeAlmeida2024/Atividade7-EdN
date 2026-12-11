@@ -18,19 +18,23 @@ def escrever_json(destino: Path, pessoa=AMOSTRA) -> None:
         ) as arquivo:
             temporario = Path(arquivo.name)
             json.dump(pessoa, arquivo, ensure_ascii=False, indent=2, allow_nan=False)
+        _validar_pessoa(pessoa)
         temporario.replace(destino)
     finally:
         if temporario is not None:
             temporario.unlink(missing_ok=True)
 
-def ler_json(origem: Path) -> dict:
-    with Path(origem).open("r", encoding="utf-8") as arquivo:
-        pessoa = json.load(arquivo)
+def _validar_pessoa(pessoa: object) -> None:
     if (not isinstance(pessoa, dict) or
         not isinstance(pessoa.get("nome"), str) or not pessoa["nome"].strip() or
         type(pessoa.get("idade")) is not int or not 0 <= pessoa["idade"] <= 130 or
         not isinstance(pessoa.get("cidade"), str) or not pessoa["cidade"].strip()):
         raise ValueError("JSON deve conter nome e cidade como texto e idade de 0 a 130.")
+
+def ler_json(origem: Path) -> dict:
+    with Path(origem).open("r", encoding="utf-8") as arquivo:
+        pessoa = json.load(arquivo)
+    _validar_pessoa(pessoa)
     return pessoa
 
 def main():
