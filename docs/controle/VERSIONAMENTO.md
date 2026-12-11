@@ -2,6 +2,11 @@
 
 # Versões documentais — Atividade7-EdN
 
+## Validação da escrita JSON · 11/12/2026
+
+- A arquitetura 1.1.2 descreve a validação antes da substituição do destino, com as mesmas regras da leitura.
+- O plano de testes 1.2.1 registra o caso JSON-05 e verifica que os bytes anteriores permanecem após a rejeição de um registro inválido.
+
 **v1.0.0**, 11/11/2026 · base do código `b6d049208972ee62b6f7acc5c39b1e666776d392`.
 
 | Documento | ID | Versão |

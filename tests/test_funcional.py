@@ -115,6 +115,20 @@ class TestesAtividade07(unittest.TestCase):
             self.assertTrue(destino.is_dir())
             self.assertEqual([destino], list(destino.parent.iterdir()))
 
+    def test_json_escrita_preserva_destino_quando_registro_e_invalido(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = pathlib.Path(pasta) / "pessoa.json"
+            pessoa = {"nome": "João", "idade": 25, "cidade": "Goiânia"}
+            json_io.escrever_json(arquivo, pessoa)
+            conteudo = arquivo.read_bytes()
+            for invalido in ({**pessoa, "idade": True}, {**pessoa, "idade": 131},
+                             {**pessoa, "cidade": " "}, {"nome": "Ana"}, []):
+                with self.subTest(invalido=invalido):
+                    with self.assertRaisesRegex(ValueError, "JSON deve conter nome e cidade"):
+                        json_io.escrever_json(arquivo, invalido)
+                    self.assertEqual(conteudo, arquivo.read_bytes())
+                    self.assertEqual([arquivo], list(arquivo.parent.iterdir()))
+
     def test_json_malformado_e_estrutura_invalida(self):
         with tempfile.TemporaryDirectory() as pasta:
             arquivo = pathlib.Path(pasta) / "pessoa.json"
