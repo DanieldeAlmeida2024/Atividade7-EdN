@@ -79,6 +79,7 @@ class TestesAtividade07(unittest.TestCase):
             arquivo = pathlib.Path(pasta) / "pessoas.csv"
             for conteudo in ("Nome,Idade,Cidade\nAna,-10,SP\n",
                              "Nome,Idade,Cidade\nAna,abc,SP\n",
+                             "Nome,Idade,Cidade\nAna,30,SP,extra\n",
                              "Nome,Idade,Cidade\nAna,30\n"):
                 with self.subTest(conteudo=conteudo):
                     arquivo.write_text(conteudo, encoding="utf-8")

@@ -13,8 +13,10 @@ def ler_csv(origem: Path) -> list[dict]:
         if leitor.fieldnames != list(CABECALHOS):
             raise ValueError("CSV deve ter as colunas: Nome,Idade,Cidade")
         resultado = []
-        for numero, linha in enumerate(leitor, start=2):
+        for linha in leitor:
             try:
+                if None in linha:
+                    raise ValueError("Colunas extras no registro.")
                 idade = int(linha["Idade"])
                 if not 0 <= idade <= 130:
                     raise ValueError()
@@ -22,7 +24,7 @@ def ler_csv(origem: Path) -> list[dict]:
                 if not nome or not cidade:
                     raise ValueError()
             except (ValueError, TypeError, KeyError, AttributeError) as erro:
-                raise ValueError(f"Linha {numero}: pessoa inválida.") from erro
+                raise ValueError(f"Linha {leitor.line_num}: pessoa inválida.") from erro
             resultado.append({"Nome": nome, "Idade": idade, "Cidade": cidade})
         return resultado
 
