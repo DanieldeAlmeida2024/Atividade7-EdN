@@ -2,6 +2,10 @@
 
 # Versões documentais — Atividade7-EdN
 
+## Preservação do CSV · 29/12/2026
+
+A arquitetura 1.1.3 e os casos CSV-04 e CSV-05 do plano 1.2.2 registram a validação na escrita. O escritor conta os registros antes de substituir o destino, inclusive quando recebe um iterador sem tamanho conhecido.
+
 ## Validação da escrita JSON · 11/12/2026
 
 - A arquitetura 1.1.2 descreve a validação antes da substituição do destino, com as mesmas regras da leitura.

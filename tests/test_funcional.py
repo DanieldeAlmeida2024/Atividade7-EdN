@@ -22,6 +22,27 @@ json_io = modulo("manipular_json", "4/manipular_json.py")
 
 
 class TestesAtividade07(unittest.TestCase):
+    def test_csv_preserva_destino_se_a_segunda_pessoa_for_invalida(self):
+        pessoa = {"Nome": "Ana", "Idade": 0, "Cidade": "Belém"}
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = pathlib.Path(pasta) / "pessoas.csv"
+            arquivo.write_bytes(b"original")
+            for alteracao in ({"Nome": " "}, {"Cidade": None}, {"Idade": 131},
+                              {"Idade": -1}, {"Idade": True}, {"Idade": 1.5}, {"Idade": ""}):
+                with self.subTest(alteracao=alteracao):
+                    with self.assertRaisesRegex(ValueError, "Linha 3"):
+                        csv_writer.escrever_csv(arquivo, [pessoa, {**pessoa, **alteracao}])
+                    self.assertEqual(b"original", arquivo.read_bytes())
+                    self.assertEqual([], list(arquivo.parent.glob("*.tmp")))
+
+    def test_csv_conta_iterador_e_preserva_idades_limite(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = pathlib.Path(pasta) / "pessoas.csv"
+            pessoas = ({"Nome": "Ana", "Idade": idade, "Cidade": "Belém"}
+                       for idade in (0, "130"))
+            self.assertEqual(2, csv_writer.escrever_csv(arquivo, pessoas))
+            self.assertEqual([0, 130], [p["Idade"] for p in csv_reader.ler_csv(arquivo)])
+
     def test_log_amostra_tem_dez_epocas(self):
         resultado = logs.analisar_tempos(logs.AMOSTRA_LOG)
         self.assertEqual(10, len(resultado["tempos"]))

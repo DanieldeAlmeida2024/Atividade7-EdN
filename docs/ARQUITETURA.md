@@ -1,11 +1,11 @@
 # Arquitetura — Atividade 07
 
-Versão 1.1.2 — 11/12/2026
+Versão 1.1.3 — 29/12/2026
 
 ## Componentes
 
 - **Análise de logs** (`1/analise_logs.py`): `analisar_tempos(texto)` extrai tempos positivos com regex, converte para `float`, calcula média e desvio amostral. `main()` recebe `--arquivo` ou usa a amostra.
-- **Escrita CSV** (`2/escrever_csv.py`): `escrever_csv(caminho, pessoas)` cria o diretório de saída e usa `csv.DictWriter`; amostra de três pessoas fictícias.
+- **Escrita CSV** (`2/escrever_csv.py`): `escrever_csv(caminho, pessoas)` valida nome, cidade e idade de 0 a 130 ao percorrer os registros uma vez. A contagem ocorre durante a escrita temporária. O arquivo anterior só é substituído depois que o último registro passa pela validação.
 - **Leitura CSV** (`3/ler_csv.py`): `ler_csv(caminho)` abre UTF-8 com ou sem BOM, valida cabeçalhos exatos e converte `Idade` para inteiro.
 - **JSON** (`4/manipular_json.py`): `escrever_json` grava e fecha um temporário UTF-8 antes de validar a estrutura e substituir o destino. Se uma etapa falhar, remove o temporário. `ler_json` aplica a mesma validação de tipos e idade ao objeto carregado.
 

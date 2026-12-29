@@ -12,6 +12,25 @@ AMOSTRA = [
     {"Nome": "Carla Mendes", "Idade": 42, "Cidade": "Belo Horizonte"},
 ]
 
+def validar_pessoa(pessoa, linha):
+    erro = f"Linha {linha}: pessoa inválida."
+    if not isinstance(pessoa, dict):
+        raise ValueError(erro)
+    for campo in ("Nome", "Cidade"):
+        texto = pessoa.get(campo)
+        if not isinstance(texto, str) or not texto.strip():
+            raise ValueError(erro)
+    idade = pessoa.get("Idade")
+    if type(idade) not in (int, str):
+        raise ValueError(erro)
+    try:
+        idade = int(idade)
+    except ValueError:
+        raise ValueError(erro) from None
+    if not 0 <= idade <= 130:
+        raise ValueError(erro)
+
+
 def escrever_csv(destino: Path, pessoas=AMOSTRA) -> int:
     destino = Path(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -24,9 +43,12 @@ def escrever_csv(destino: Path, pessoas=AMOSTRA) -> int:
             temporario = Path(arquivo.name)
             escritor = csv.DictWriter(arquivo, fieldnames=CABECALHOS)
             escritor.writeheader()
-            escritor.writerows(pessoas)
+            total = 0
+            for total, pessoa in enumerate(pessoas, start=1):
+                validar_pessoa(pessoa, total + 1)
+                escritor.writerow(pessoa)
         temporario.replace(destino)
-        return len(pessoas)
+        return total
     finally:
         if temporario is not None:
             temporario.unlink(missing_ok=True)
