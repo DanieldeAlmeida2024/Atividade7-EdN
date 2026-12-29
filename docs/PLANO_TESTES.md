@@ -1,6 +1,6 @@
 # Plano de testes — Atividade 07
 
-Versão 1.2.1 — 11/12/2026
+Versão 1.2.2 — 29/12/2026
 
 Comando: `python -m unittest discover -s tests -p 'test_*.py' -v`.
 
@@ -12,6 +12,8 @@ Comando: `python -m unittest discover -s tests -p 'test_*.py' -v`.
 | CSV-01 | Escrita/leitura | Três registros fictícios | Roundtrip sem perda de acentos |
 | CSV-02 | Leitura | Cabeçalho ausente/errado | Erro de validação |
 | CSV-03 | Leitura | Idade negativa, texto, linha incompleta | Erro com número da linha |
+| CSV-04 | Escrita | Segundo registro com texto vazio ou idade inválida | Manter os bytes anteriores e remover o temporário |
+| CSV-05 | Escrita e leitura | Iterador de duas pessoas com idades 0 e 130 | Retornar 2 e reler as duas idades |
 | JSON-01 | Escrita/leitura | Unicode, idade válida | Roundtrip preservado |
 | JSON-02 | Leitura | JSON malformado, faltam campos, idade booleana | Rejeitado |
 | JSON-03 | Escrita | Valor não serializável ou NaN no meio do objeto | Os bytes anteriores são preservados e o temporário é removido |
